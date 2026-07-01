@@ -1,0 +1,6 @@
+node_modules/
+backend/venv/
+backend/__pycache__/
+backend/*.log
+electron_out.log
+*.pyc

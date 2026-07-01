@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Bandwidth Manager</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-drag">
+      <span class="title">Bandwidth Manager</span>
+    </div>
+    <div class="titlebar-buttons">
+      <button id="btn-min" title="Minimize">&#8211;</button>
+      <button id="btn-max" title="Maximize">&#9633;</button>
+      <button id="btn-close" title="Close">&#10005;</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <div id="status-banner" class="status-banner state-starting">
+      Starting engine...
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label for="throttle-select">Cap on other apps' speed:</label>
+        <select id="throttle-select">
+          <option value="50">Strict (50 KB/s)</option>
+          <option value="150" selected>Balanced (150 KB/s)</option>
+          <option value="500">Loose (500 KB/s)</option>
+        </select>
+      </div>
+      <div class="toolbar-group priority-indicator">
+        <span id="priority-label">No app prioritized &mdash; all traffic flows normally.</span>
+        <button id="btn-clear-priority" class="ghost-btn" disabled>Clear priority</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="proc-table">
+        <thead>
+          <tr>
+            <th>Application</th>
+            <th>PID</th>
+            <th>&#8595; Download</th>
+            <th>&#8593; Upload</th>
+            <th>Total transferred</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="proc-tbody">
+        </tbody>
+      </table>
+      <div id="empty-state" class="empty-state">Waiting for network activity...</div>
+    </div>
+
+    <div class="disclaimer">
+      This tool reallocates bandwidth <strong>between apps on this PC</strong> by slowing down
+      everything else so your chosen app gets a bigger share of your existing connection.
+      It cannot and does not increase the bandwidth your ISP or router actually provides.
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

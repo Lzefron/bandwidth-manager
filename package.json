@@ -1,0 +1,13 @@
+{
+  "name": "bandwidth-manager",
+  "version": "1.0.0",
+  "description": "See which apps are using your network bandwidth and prioritize one so it finishes faster.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^43.0.0"
+  }
+}
